@@ -1,0 +1,23 @@
+<! DOCTYPE html>
+<html>
+    <link rel="stylesheet" href="style.css">
+    <body>
+        <h2>La derniere valeur du bitcoin en euro :</h2>
+        <p id="demo"></p>
+        <script>
+            function getBitcoin() {
+            var xhr = new XMLHttpRequest();
+            xhr.onreadystatechange = function() {
+                if (this.readyState == 4 && this.status == 200) {
+                    var json = JSON.parse(xhr.responseText);
+                    document.getElementById("demo").innerHTML = "<pre>" + json["EUR"]["last"] + "</pre>";
+                }
+           };
+           xhr.open("GET", "https://blockchain.info/ticker", true);
+           xhr.send();
+            }
+            getBitcoin();
+            setInterval(getBitcoin, 10000);
+        </script>
+    </body>
+</html>    
